@@ -1,0 +1,7 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Solveur trois Terres</title></head>
+<body style="background:#0b0d10;color:#cfd6dd;font:13px/1.5 Consolas,monospace;margin:16px"><h1 style="font-size:16px">Calcul en cours</h1><pre id="o"></pre>
+<script src="solveur.js"></script><script>
+const o=document.getElementById('o');const dire=s=>{o.textContent=(s+'\n'+o.textContent).slice(0,9000)};
+const L=(new URLSearchParams(location.search).get('run')||'').split(',').filter(Boolean);
+(async()=>{for(const r of L){try{dire('--- '+r);await solveur(r,dire)}catch(e){dire('ERREUR '+e.message);fetch('/sauve/'+r+'/suivi.log',{method:'POST',body:'ERREUR '+e.message+'\n'})}}dire('fin de la file')})();
+</script></body></html>

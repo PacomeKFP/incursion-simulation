@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.bin binary
+*.npy binary
+*.jpg binary
+*.cmd -text
+"Incursion de trois Terres.html" -text -diff linguist-generated

@@ -1,0 +1,7 @@
+# resultats de calcul et fichiers locaux
+calcul/sortie/
+calcul/profil.json
+__pycache__/
+.claude/
+# images d'origine, non necessaires a la page (voir Credits dans README.md)
+sources/

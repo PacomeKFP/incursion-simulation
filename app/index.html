@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Incursion de trois Terres</title>
+<meta name="claude:search" content="Simulation 3D plein écran de la collision gravitationnelle de trois planètes identiques à la Terre, de la distance Terre-Lune jusqu'à la fusion. Visite guidée avec vues réaliste, gravité, magnétisme et équations de Maxwell, coupe interne et vue depuis l'océan. Simulateur d'impact planétaire, problème à trois corps, SPH.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="accueil">
+<canvas id="scene" tabindex="0" aria-label="Scène 3D : trois Terres en approche puis en collision"></canvas>
+<div id="noms" aria-hidden="true"><span>Terre A</span><span>Terre B</span><span>Terre C</span><span class="sonde">Sonde</span></div>
+
+<div id="hud">
+  <header>
+    <h1>Incursion de trois Terres</h1>
+    <p id="horloge"><b id="hTemps">48 h 00 min</b><span id="hSens">avant le contact</span></p>
+  </header>
+  <aside id="mesures" aria-label="Mesures en direct"><dl id="lignes"></dl><section id="lentille"></section></aside>
+  <p id="legende" role="status"></p>
+  <footer>
+    <div id="piste">
+      <div id="reperes"></div>
+      <input id="temps" type="range" min="0" max="1000" step="0.1" value="0" aria-label="Position dans la simulation">
+    </div>
+    <div id="barre">
+      <div class="gr">
+        <button id="bJouer" class="plein" aria-label="Lecture ou pause"><svg viewBox="0 0 24 24"><path id="iJouer" d="M7 4.5v15l12.5-7.5z"/></svg></button>
+        <button id="bDebut" aria-label="Revenir au début"><svg viewBox="0 0 24 24"><path d="M6 5h2.4v14H6zM19 5v14L9.4 12z"/></svg></button>
+        <button id="bVit" aria-label="Vitesse de lecture">× 1</button>
+      </div>
+      <div class="gr seg" id="vues" role="group" aria-label="Vue">
+        <button data-v="">Visite guidée</button><button data-v="reel">Réaliste</button><button data-v="gravite">Gravité</button><button data-v="magnetique">Magnétisme</button><button data-v="coupe">Coupe</button><button data-v="sol">Au sol</button>
+      </div>
+      <div class="gr" id="droite">
+        <button id="bLois">Lois et méthode</button><button id="bSon" aria-pressed="false">Son coupé</button><button id="bMasque">Masquer</button><button id="bPlein">Plein écran</button>
+      </div>
+    </div>
+  </footer>
+</div>
+<p id="bulle" role="status"></p>
+
+<section id="accueil">
+  <div>
+    <h2>Incursion de trois Terres</h2>
+    <p>Trois planètes identiques à la nôtre, lâchées à la distance Terre-Lune les unes des autres et attirées par leur seule gravité.</p>
+    <p class="det" id="fiche">Collision calculée avec 102 000 particules : gravité de Newton paire par paire, fluide compressible, ondes de choc, équation d'état du fer et de la roche.</p>
+    <div id="charge"><i></i></div>
+    <p id="etat" role="status">Chargement des données</p>
+    <button id="bLancer" class="plein" disabled>Lancer la visite</button>
+  </div>
+</section>
+
+<section id="doc" hidden aria-label="Lois et méthode">
+  <div id="docInt">
+    <button id="bFermer" aria-label="Fermer">Fermer</button>
+    <h2>Lois physiques en jeu</h2>
+    <p class="intro" id="docIntro"></p>
+    <figure id="figE"><figcaption>Bilan d'énergie du système, en 10³² joules</figcaption><div id="grapheE"></div></figure>
+    <div id="lois"></div>
+    <h2>Résultat, 15 h 36 après le contact</h2><div id="resultat"></div>
+    <h2>Méthode</h2><div id="methode"></div>
+    <h2>Limites</h2><div id="limites"></div>
+    <h2>Sources</h2><div id="sources"></div>
+  </div>
+</section>
+
+<script src="js/gl.js"></script><script src="js/math.js"></script><script src="js/donnees.js"></script><script src="js/shaders.js"></script><script src="js/rendu.js"></script><script src="js/physique.js"></script><script src="js/film.js"></script><script src="js/son.js"></script><script src="js/lois.js"></script><script src="js/main.js"></script>
+</body>
+</html>
